@@ -1,0 +1,20 @@
+{
+  "Ravi Patel — farmer, Gujarat (conflicting income evidence)": {
+    "folder": "ravi",
+    "form": {"age": 42, "gender": "male", "annual_income": 150000, "state": "Gujarat", "caste": "OBC",
+             "bpl": false, "disability": 0, "occupation": "farmer", "marital": "married"},
+    "need": "farmer crop insurance seeds irrigation subsidy loan"
+  },
+  "Sunita Devi — widow, Bihar (missing income proof)": {
+    "folder": "sunita",
+    "form": {"age": 35, "gender": "female", "annual_income": 60000, "state": "Bihar", "caste": "SC",
+             "bpl": true, "disability": 0, "occupation": "unemployed", "marital": "widow"},
+    "need": "widow pension financial assistance self employment women"
+  },
+  "Arjun Murmu — student with disability, Jharkhand (clean case)": {
+    "folder": "arjun",
+    "form": {"age": 19, "gender": "male", "annual_income": 120000, "state": "Jharkhand", "caste": "ST",
+             "bpl": false, "disability": 45, "occupation": "student", "marital": "single"},
+    "need": "scholarship post matric education disability student"
+  }
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustChain AI — scheme eligibility you can verify</title>
+<meta name="description" content="TrustChain AI checks 4,644 Indian government schemes and shows the exact document line behind every eligibility decision. Built by Kunal Pramanik.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martel:wght@700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 3 3 6-6M8 13l-5 5 2 2 5-5M4 21h10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6.5l10 5M7 17.5l10-5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="shell">
+  <!-- ================================================= sidebar -->
+  <aside class="side" id="side" aria-label="Main menu">
+    <a class="brand" href="#" data-page="dashboard" aria-label="TrustChain AI home">
+      <img src="logo.svg" alt="" width="46" height="46">
+      <span><strong>TrustChain <em>AI</em></strong><small data-i18n="tagline">Scheme eligibility you can verify</small></span>
+    </a>
+    <nav>
+      <p class="navhead" data-i18n="nav_citizen">For citizens</p>
+      <button type="button" class="nav is-on" data-page="dashboard"><svg><use href="#i-home"/></svg><span data-i18n="nav_dash">Dashboard</span></button>
+      <button type="button" class="nav" data-page="profile"><svg><use href="#i-user"/></svg><span data-i18n="nav_profile">My profile</span></button>
+      <button type="button" class="nav" data-page="schemes"><svg><use href="#i-list"/></svg><span data-i18n="nav_schemes">My schemes</span><b class="pill" id="nav-elig"></b></button>
+      <button type="button" class="nav" data-page="apps"><svg><use href="#i-file"/></svg><span data-i18n="myapps">My applications</span><b class="pill" id="apps-count"></b></button>
+      <button type="button" class="nav" data-page="trust"><svg><use href="#i-shield"/></svg><span data-i18n="s5">Why you can trust this</span></button>
+      <p class="navhead" data-i18n="nav_officer">For officers</p>
+      <button type="button" class="nav" data-page="audit"><svg><use href="#i-chain"/></svg><span data-i18n="t_audit">Audit trail</span></button>
+      <button type="button" class="nav" data-page="close"><svg><use href="#i-gavel"/></svg><span data-i18n="t_close">Close a case</span></button>
+      <button type="button" class="nav" data-page="lab"><svg><use href="#i-chart"/></svg><span data-i18n="t_lab">Learning test</span></button>
+      <button type="button" class="nav" data-page="rules"><svg><use href="#i-book"/></svg><span data-i18n="t_rules">Scheme rules</span></button>
+    </nav>
+    <div class="side-foot">
+      <img src="logo.svg" alt="" width="34" height="34">
+      <p><span data-i18n="by">by Kunal Pramanik</span><br><small>SNH'26 · AI track</small></p>
+    </div>
+  </aside>
+
+  <!-- ================================================= top bar -->
+  <header class="topbar">
+    <button type="button" class="iconbtn menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <form class="search" id="search" role="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="search-q" data-i18n-ph="search_ph" placeholder="Search 4,644 schemes by name" aria-label="Search schemes">
+    </form>
+    <div class="top-controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" class="seg-btn is-on" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="seg-btn" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+      </div>
+      <button type="button" class="textsize" id="textsize" aria-pressed="false" aria-label="Bigger text">A<span>A</span></button>
+      <span class="avatar" id="avatar" title="Your profile" aria-hidden="true">?</span>
+    </div>
+  </header>
+
+  <div id="wake" class="wake" hidden role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span><span data-i18n="waking">Starting the server. Free hosting sleeps when idle, so the first visit can take up to a minute.</span>
+  </div>
+
+  <main id="main" class="main">
+
+  <!-- ================================================= DASHBOARD -->
+  <section class="page" data-view="dashboard" aria-labelledby="dash-h">
+    <div class="pagehead">
+      <div>
+        <h1 id="dash-h"><span id="dash-title" data-i18n="dash_new">Find the government schemes you qualify for</span></h1>
+        <p class="lede" data-i18n="dash_lede">TrustChain checks 4,644 central and state schemes and shows the document line and the official rule behind every answer.</p>
+      </div>
+      <button type="button" class="btn primary" data-page="profile" id="dash-cta"><svg><use href="#i-plus"/></svg><span data-i18n="cta_start">Start my profile</span></button>
+    </div>
+    <div id="dash-body"></div>
+    <div class="card demo-card">
+      <h2 class="cardtitle" data-i18n="demo">See a demo with a sample profile</h2>
+      <p class="hint" data-i18n="demo_hint">Load a fictional citizen with sample documents to see every feature in one click.</p>
+      <div id="persona-buttons" class="chips"></div>
+    </div>
+  </section>
+
+  <!-- ================================================= PROFILE (steps 1-3) -->
+  <section class="page" data-view="profile" hidden aria-labelledby="prof-page-h">
+    <div class="pagehead">
+      <div>
+        <h1 id="prof-page-h" data-i18n="nav_profile">My profile</h1>
+        <p class="lede" data-i18n="prof_lede">Tell us about yourself, add your documents, and see how well each detail is proven.</p>
+      </div>
+      <button type="button" class="btn ghost" id="startover" hidden data-i18n="startover">Start over</button>
+    </div>
+    <ol class="steps" aria-label="Steps">
+      <li><button type="button" class="step is-on" data-step="1" aria-current="step"><span class="num">1</span><span data-i18n="s1">About you</span></button></li>
+      <li><button type="button" class="step" data-step="2"><span class="num">2</span><span data-i18n="s2">Your documents</span></button></li>
+      <li><button type="button" class="step" data-step="3"><span class="num">3</span><span data-i18n="s3p">Your profile</span></button></li>
+    </ol>
+
+    <form id="step1" class="card" autocomplete="off">
+      <p class="hint" data-i18n="s1hint">This is what you tell us. We will compare it with your documents.</p>
+      <div class="grid2">
+        <label class="wide"><span data-i18n="f_name">Your name</span><input name="name" type="text" required autocomplete="name"></label>
+        <div class="photo-field">
+          <span class="photo-prev" id="photo-prev" aria-hidden="true"></span>
+          <div class="photo-body">
+            <label for="photo" class="photo-label" data-i18n="f_photo">Profile photo (optional)</label>
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <small class="hint" data-i18n="photo_hint">JPG, PNG or WebP, up to 5 MB. It is shrunk to a small 96 × 96 picture (about 5–10 KB) and saved only in this browser.</small>
+            <small id="photo-msg" role="status" aria-live="polite"></small>
+            <button type="button" class="linkbtn" id="photo-remove" hidden data-i18n="photo_remove">Remove photo</button>
+          </div>
+        </div>
+        <label><span data-i18n="f_age">Age</span><input name="age" type="number" min="0" max="110" required></label>
+        <label><span data-i18n="f_gender">Gender</span>
+          <select name="gender"><option value="female" data-i18n="o_female">Female</option><option value="male" data-i18n="o_male">Male</option><option value="transgender" data-i18n="o_trans">Transgender</option></select></label>
+        <label><span data-i18n="f_income">Annual family income (₹)</span><input name="annual_income" type="number" min="0" step="1000" required></label>
+        <label><span data-i18n="f_state">State where you live</span><select name="state" id="state-select"></select></label>
+        <label><span data-i18n="f_caste">Social category</span>
+          <select name="caste"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select></label>
+        <label><span data-i18n="f_occ">Occupation</span><select name="occupation" id="occ-select"></select></label>
+        <label><span data-i18n="f_marital">Marital status</span>
+          <select name="marital"><option value="single" data-i18n="o_single">Single</option><option value="married" data-i18n="o_married">Married</option><option value="widow" data-i18n="o_widow">Widow / widower</option></select></label>
+        <label><span data-i18n="f_dis">Disability (%) — 0 if none</span><input name="disability" type="number" min="0" max="100"></label>
+        <label class="check"><input name="bpl" type="checkbox"><span data-i18n="f_bpl">My household has a BPL (below poverty line) card</span></label>
+        <label class="wide"><span data-i18n="f_need">What kind of help are you looking for? (optional)</span>
+          <input name="need" type="text" data-i18n-ph="need_ph" placeholder="e.g. scholarship, pension, crop insurance"></label>
+      </div>
+      <p class="privacy" data-i18n="privacy">Your profile is saved only in this browser. Your name never leaves your device.</p>
+      <div class="actions"><button type="submit" class="btn primary" data-i18n="next_docs">Next: add documents</button></div>
+    </form>
+
+    <section id="step2" class="card" hidden aria-labelledby="docs-h">
+      <h2 id="docs-h" class="cardtitle" data-i18n="checklist_h">Documents that matter for you</h2>
+      <p class="hint" id="checklist-hint"></p>
+      <ul id="checklist" class="checklist"></ul>
+      <label class="drop" id="drop">
+        <svg aria-hidden="true"><use href="#i-upload"/></svg>
+        <span data-i18n="drop">Upload a photo, PDF or text file of a document</span>
+        <input type="file" id="file" multiple accept=".txt,.pdf,.png,.jpg,.jpeg">
+      </label>
+      <div id="upload-msg" role="status" aria-live="polite"></div>
+      <div id="doc-list" class="docs"></div>
+      <h3 data-i18n="read_h">What we read from your documents</h3>
+      <div id="facts" class="facts"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-step-go="1" data-i18n="back">Back</button>
+        <button type="button" class="btn primary" data-step-go="3" data-i18n="next_profile">Next: see my profile</button>
+      </div>
+    </section>
+
+    <section id="step3" class="card" hidden aria-labelledby="prof-h">
+      <h2 id="prof-h" class="cardtitle"><span data-i18n="profile_h">Your profile</span><span id="prof-name"></span></h2>
+      <p class="hint" data-i18n="profile_hint">Each detail shows how well it is proven. Schemes trust documents more than what you type.</p>
+      <div id="conflicts"></div>
+      <div id="profile" class="profile"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-step-go="2" data-i18n="add_docs">Add more documents</button>
+        <button type="button" class="btn primary" id="screen-btn" data-i18n="check">Show my schemes</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================================================= SCHEMES LIST -->
+  <section class="page" data-view="schemes" hidden aria-labelledby="sch-h">
+    <div class="pagehead">
+      <div><h1 id="sch-h" data-i18n="nav_schemes">My schemes</h1><p id="summary" class="lede" aria-live="polite"></p></div>
+    </div>
+    <div class="card">
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" class="chip is-on" data-filter="ELIGIBLE"></button>
+        <button type="button" class="chip" data-filter="NEEDS REVIEW"></button>
+        <button type="button" class="chip" data-filter="NOT ELIGIBLE"></button>
+        <label class="check small"><input type="checkbox" id="only-conflict"><span data-i18n="only_conf">Only where documents disagree</span></label>
+        <input type="search" id="list-q" class="listsearch" data-i18n-ph="filter_ph" placeholder="Filter by name" aria-label="Filter schemes by name">
+      </div>
+      <div class="tablewrap">
+        <table class="schemes">
+          <thead><tr><th data-i18n="col_scheme">Scheme</th><th data-i18n="col_level">Level</th><th data-i18n="col_decision">Decision</th><th data-i18n="col_conf">Chance of being eligible</th><th data-i18n="col_flags">Flags</th></tr></thead>
+          <tbody id="scheme-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= DECISION ANALYSIS -->
+  <section class="page" data-view="decision" hidden aria-labelledby="dec-h">
+    <div class="pagehead">
+      <div>
+        <button type="button" class="linkbtn back" data-page="schemes"><svg><use href="#i-arrow-left"/></svg><span data-i18n="back_schemes">Back to my schemes</span></button>
+        <h1 id="dec-h" data-i18n="dec_h">Scheme decision analysis</h1>
+        <p class="lede" data-i18n="dec_lede">Eligibility check, evidence, conflicts and the audit record for one scheme.</p>
+      </div>
+      <button type="button" class="btn primary" id="issue-btn"><svg><use href="#i-check"/></svg><span data-i18n="issue">Apply and record the decision</span></button>
+    </div>
+    <div class="decision-grid">
+      <div class="dec-main" id="dec-main"></div>
+      <aside class="dec-rail" id="dec-rail"></aside>
+    </div>
+  </section>
+
+  <!-- ================================================= APPLICATIONS -->
+  <section class="page" data-view="apps" hidden aria-labelledby="apps-h">
+    <div class="pagehead"><div><h1 id="apps-h" data-i18n="myapps">My applications</h1><p class="lede" data-i18n="apps_lede">Every application is recorded in the audit trail. Its status changes when the department decides.</p></div></div>
+    <div id="apps-list"></div>
+  </section>
+
+  <!-- ================================================= TRUST REPORT -->
+  <section class="page trust" data-view="trust" hidden aria-labelledby="trust-h">
+    <div class="pagehead"><div><h1 id="trust-h" data-i18n="trust_h">Why you can trust these results</h1>
+      <p class="lede" data-i18n="trust_hint">Most AI tools give an answer and stop. TrustChain shows what each answer rests on, says how sure it is, keeps a record nobody can quietly change, and learns when it turns out to be wrong. Everything below is live, for this profile.</p></div></div>
+    <div id="trust-empty"></div>
+    <div class="trust-grid" id="trust-body">
+      <section class="card pillar" aria-labelledby="p1-h"><div class="pnum">1</div><div><h2 id="p1-h" class="cardtitle" data-i18n="p1_h">Every answer has receipts</h2><div id="p1"></div></div></section>
+      <section class="card pillar" aria-labelledby="p2-h"><div class="pnum">2</div><div><h2 id="p2-h" class="cardtitle" data-i18n="p2_h">It says how sure it is, and why</h2><div id="p2"></div></div></section>
+      <section class="card pillar" aria-labelledby="p3-h"><div class="pnum">3</div><div><h2 id="p3-h" class="cardtitle" data-i18n="p3_h">Decisions cannot be quietly changed</h2><div id="p3"></div></div></section>
+      <section class="card pillar wide" aria-labelledby="p4-h"><div class="pnum">4</div><div><h2 id="p4-h" class="cardtitle" data-i18n="p4_h">It finds its own mistakes and learns from them</h2><div id="p4"></div></div></section>
+    </div>
+  </section>
+
+  <!-- ================================================= OFFICER: AUDIT -->
+  <section class="page" data-view="audit" hidden aria-labelledby="aud-h">
+    <div class="pagehead"><div><h1 id="aud-h" data-i18n="t_audit">Audit trail</h1><p class="lede" data-i18n="oh1">Every decision is on the record, and the record cannot be quietly changed.</p></div>
+      <div class="headbtns">
+        <button type="button" class="btn primary" id="verify-btn" data-i18n="verify">Check the record is intact</button>
+        <button type="button" class="btn ghost" id="tamper-btn" data-i18n="tamper">Try changing an old record</button>
+        <a class="btn ghost" id="download-ledger" download="trustchain_audit.json" data-i18n="download">Download the record</a>
+      </div></div>
+    <div id="verify-msg" role="status" aria-live="polite"></div>
+    <div class="card"><ol id="chain" class="chain"></ol></div>
+  </section>
+
+  <!-- ================================================= OFFICER: CLOSE -->
+  <section class="page" data-view="close" hidden aria-labelledby="close-h">
+    <div class="pagehead"><div><h1 id="close-h" data-i18n="t_close">Close a case</h1><p class="lede" data-i18n="olede">Close cases with their real outcome, see which evidence was wrong, and watch the system learn which documents to trust.</p></div></div>
+    <div class="card"><div id="close-form"></div></div>
+    <div id="close-report" aria-live="polite"></div>
+  </section>
+
+  <!-- ================================================= OFFICER: LAB -->
+  <section class="page" data-view="lab" hidden aria-labelledby="lab-h">
+    <div class="pagehead"><div><h1 id="lab-h" data-i18n="t_lab">Learning test</h1><p class="lede" data-i18n="lab_hint">163 real income-based schemes, synthetic applicants whose true income is known. 45% under-report income on the form, 40% of income certificates are three years old, bank statements are close to the truth. The same engine runs with and without learning on the same applicants.</p></div></div>
+    <div class="card">
+      <div class="actions left">
+        <label class="inline"><span data-i18n="rounds">Rounds</span><input id="lab-rounds" type="number" min="3" max="20" value="10"></label>
+        <label class="inline"><span data-i18n="per">Applications per round</span><input id="lab-per" type="number" min="50" max="500" step="50" value="200"></label>
+        <button type="button" class="btn primary" id="lab-btn" data-i18n="run">Run the test</button>
+      </div>
+      <div id="lab-out"></div>
+    </div>
+  </section>
+
+  <!-- ================================================= OFFICER: RULES -->
+  <section class="page" data-view="rules" hidden aria-labelledby="rules-h">
+    <div class="pagehead"><div><h1 id="rules-h" data-i18n="t_rules">Scheme rules</h1><p class="lede" data-i18n="rules_lede">The official eligibility text next to the rules TrustChain extracted from it.</p></div></div>
+    <div class="card">
+      <label class="wide"><span data-i18n="search">Search a scheme by name</span><input id="scheme-q" type="search" placeholder="Kisan, scholarship, pension…"></label>
+      <ul id="scheme-hits" class="hits"></ul>
+    </div>
+    <div id="scheme-detail"></div>
+  </section>
+
+  </main>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

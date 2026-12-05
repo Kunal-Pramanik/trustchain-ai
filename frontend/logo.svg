@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">TrustChain AI seal by Kunal Pramanik</title>
+  <defs>
+    <path id="ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="#F7F8FA" stroke="#233D8C" stroke-width="3"/>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#233D8C" stroke-width="1.2"/>
+  <text font-family="Martel, Georgia, serif" font-size="9.6" font-weight="800" fill="#233D8C" letter-spacing="1.2">
+    <textPath href="#ring" startOffset="0" textLength="276" lengthAdjust="spacing">TRUSTCHAIN AI • KUNAL PRAMANIK •</textPath>
+  </text>
+  <g transform="rotate(-40 60 60)" fill="none" stroke-width="7" stroke-linecap="round">
+    <rect x="34" y="50" width="30" height="20" rx="10" stroke="#233D8C"/>
+    <rect x="56" y="50" width="30" height="20" rx="10" stroke="#1E7A4F"/>
+    <path d="M64 56 V64" stroke="#233D8C"/>
+  </g>
+</svg>

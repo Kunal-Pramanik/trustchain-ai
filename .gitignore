@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# Python virtual environment
+venv/
+.venv/
+
+# runtime data (audit trail, learned trust)
+backend/state/*
+!backend/state/.keep
+
+# Python cache
+__pycache__/
+*.pyc
+
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
