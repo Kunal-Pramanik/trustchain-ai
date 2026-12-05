@@ -460,18 +460,11 @@ Every `git push` to `main` redeploys both automatically.
 <table>
   <tr>
     <td align="center">
-      <img src="frontend/logo.svg" width="80" alt=""><br>
+      <br>
       <b>Kunal Pramanik</b><br>
       M.Sc. Data Science<br>
-      <a href="https://github.com/Kunal-Pramanik">GitHub: @Kunal-Pramanik</a>
+      <a href="pramanikkunal65@gmail.com">Email: @Kunal-Pramanik</a>
     </td>
   </tr>
 </table>
 
-Built for **SNH'26 (SpectoV National Hackathon), AI Track: TrustChain AI**.
-
-<div align="center">
-
-**TrustChain AI: answers with receipts.**
-
-</div>
