@@ -368,7 +368,7 @@ function renderDashboard() {
     $("#dash-body").innerHTML = `<div class="card welcome-card"><div>
       <h2 class="cardtitle">${icon("sparkle")}${t("start_h")}</h2>
       <ol class="steps-mini"><li><span class="n">1</span>${t("start_1")}</li><li><span class="n">2</span>${t("start_2")}</li><li><span class="n">3</span>${t("start_3")}</li></ol></div>
-      <img src="logo.svg" alt="" width="120" height="120"></div>`;
+      </div>`;
     return;
   }
   const c = S.results ? S.results.counts : {};
