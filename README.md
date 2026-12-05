@@ -30,8 +30,6 @@
 | | Link |
 |---|---|
 | **Website** | **https://trustchain-ai-frontend.vercel.app** |
-| Backend API (also serves the full website, as a backup) | https://trustchain-ai-12pg.onrender.com |
-| Interactive API docs | https://trustchain-ai-12pg.onrender.com/docs |
 | Demo video | _add your video link here_ |
 
 > **Note:** the backend runs on Render's free tier, which sleeps when idle. The first visit can take up to a minute; the site shows a *"Starting the server"* message while it wakes up.
