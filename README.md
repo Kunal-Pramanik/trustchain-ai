@@ -42,22 +42,22 @@
 2. [The problem](#the-problem)
 3. [The solution](#the-solution)
 4. [The trust layer: the heart of TrustChain](#the-trust-layer)
-5. [Key features](#key-features)
-6. [System architecture](#system-architecture)
-7. [How a decision is made](#how-a-decision-is-made)
-8. [How TrustChain learns from its mistakes](#how-trustchain-learns)
-9. [Measured results](#measured-results)
-10. [Tech stack](#tech-stack)
-11. [Project structure](#project-structure)
-12. [API reference](#api-reference)
-13. [Run it locally](#run-it-locally)
-14. [Deployment](#deployment)
-15. [Demo walkthrough](#demo-walkthrough)
-16. [Accessibility and languages](#accessibility-and-languages)
-17. [Data and disclosure](#data-and-disclosure)
-18. [Limitations and roadmap](#limitations-and-roadmap)
-19. [Author](#author)
-
+5. [Audited Case Agent](#case-agent)
+6. [Key features](#key-features)
+7. [System architecture](#system-architecture)
+8. [How a decision is made](#how-a-decision-is-made)
+9. [How TrustChain learns from its mistakes](#how-trustchain-learns)
+10. [Measured results](#measured-results)
+11. [Tech stack](#tech-stack)
+12. [Project structure](#project-structure)
+13. [API reference](#api-reference)
+14. [Run it locally](#run-it-locally)
+15. [Deployment](#deployment)
+16. [Demo walkthrough](#demo-walkthrough)
+17. [Accessibility and languages](#accessibility-and-languages)
+18. [Data and disclosure](#data-and-disclosure)
+19. [Limitations and roadmap](#limitations-and-roadmap)
+20. [Author](#author)
 ---
 
 <a id="overview"></a>
@@ -74,6 +74,7 @@ A citizen enters their details and uploads documents. TrustChain checks them aga
 | **Conflict and missing-information flags** | Disagreeing or old documents are surfaced, not hidden |
 | **A tamper-evident audit record** (SHA-256 hash chain) | No one can quietly change a past decision |
 | **Learning from real outcomes** | When it is wrong, it finds which document misled it and trusts that kind of document less |
+| **An audited AI agent** that answers questions with citations | Every sentence is checked against tool results, and every step is recorded |
 
 ---
 
@@ -130,7 +131,20 @@ Most AI systems give an answer and stop. TrustChain is built around **four promi
 - **Nobody tells the system that old certificates are unreliable. It discovers this from outcomes.**
 
 ---
+<a id="case-agent"></a>
+## Audited Case Agent
 
+A citizen can ask questions in plain English or Hindi (*"Which scheme should I apply for first?"*) from a pop-up on any page.
+The answer comes from a **ReAct agent**: the LLM plans, calls a tool, reads the result and decides the next step, at most 6 times.
+
+| Guarantee | How |
+|---|---|
+| **Read-only tools** | `get_profile`, `search_schemes`, `find_scheme`, `get_decision`, `missing_documents`. The agent can investigate, but only the decision engine decides |
+| **Claim checker** | Every sentence must cite a tool result (T1, T2…). Numbers and verdicts are checked against the cited results. A failing answer is rewritten once; sentences that still fail are removed |
+| **Audited** | Each step (tool, arguments, SHA-256 of the result) and the final answer go into the same hash chain as decisions. The tamper test catches edits |
+| **Never breaks** | Models are picked automatically from each provider's model list, with fallback Gemini → Groq → a fixed plan with the same checks |
+
+---
 <a id="key-features"></a>
 ## Key features
 
@@ -146,6 +160,7 @@ Most AI systems give an answer and stop. TrustChain is built around **four promi
 | **Plain-language explanations** | In English, Hindi, Gujarati, Bengali, Marathi, Tamil and Telugu |
 | **My applications** | Status (recorded → approved or rejected), next steps, and what an official will check |
 | **Saved profile** | Kept in the browser only (including an optional profile photo, shrunk to about 5–10 KB); no login needed |
+| **Ask TrustChain** | Pop-up AI agent: answers with citation chips, a step-by-step trace, a claim check and an audit record |
 
 ### For officers
 | Feature | What it does |
@@ -170,6 +185,9 @@ flowchart LR
         API --> RU["rules.py<br/>official text → checkable rules"]
         EV --> DE["decision.py<br/>trust-weighted evidence,<br/>conflicts, confidence"]
         RU --> DE
+        API --> AG["agent.py<br/>Case Agent: ReAct loop,<br/>read-only tools, claim checker"]
+        AG --> DE
+        AG --> LG    
         TR["trust.py<br/>learned trust per document type"] --> DE
         DE --> LG["ledger.py<br/>SHA-256 hash-chained audit trail"]
         LG --> LE["learning.py<br/>outcomes, error attribution"]
@@ -178,7 +196,7 @@ flowchart LR
     end
 
     DATA[("myscheme.csv<br/>4,644 schemes")] --> RU
-    API -. "optional" .-> LLM["Gemini / Groq<br/>read photos, explain in Indian languages"]
+    API -. "optional" .-> LLM["Gemini / Groq (auto-selected models)<br/>read photos, explain, run the agent"]
 ```
 
 ### Request flow: from documents to a recorded decision
@@ -257,8 +275,23 @@ flowchart LR
 | Schemes with checkable rules extracted from their text | **3,564 (77%)** |
 | Checkable rules, each linked to its source sentence | **10,648** |
 | Organisation-only schemes detected and excluded for citizens | **281** |
-| Precision on a hand-checked random sample of 40 rules | **33 / 40 correct (~83%)** |
+| Precision on a larger hand-labelled sample (78 regex rules, see below) | **70.5%** |
 | Time to screen one citizen against ~1,100 schemes | **~0.2 seconds** |
+
+### LLM rule extraction vs regex (80 sampled schemes, 138 hand-labelled rules)
+
+`backend/llm_rules.py` asks Gemini to extract eligibility rules. A guard rejects any rule whose quote is not in the
+official text, or whose number is not in its quote. Results: `backend/eval/results.json`.
+
+| Method | Precision | Pooled recall |
+|---|---|---|
+| Regex parser | 70.5% | 57.3% |
+| LLM + quote guard | 78.0% | 81.2% |
+| **Regex and LLM agree** | **92.5%** | 38.5% |
+
+- The guard blocked 5 of 104 LLM rules (4.8%), including 2 quotes not present in the official text.
+- Schemes with a checkable rule (excluding State, already known from the data): **40 → 47 of 80**, with 19 new rules.
+- Limits: single annotator (the author); recall is pooled over the correct rules found by either method. Not yet used in live decisions.
 
 ### Learning from outcomes (5 random seeds × 10 rounds × 200 applications)
 
@@ -288,7 +321,7 @@ Figures are averaged over the second half of each run.
 | Data | **pandas, NumPy** | Loading and processing 4,644 schemes |
 | Ranking | **scikit-learn (TF-IDF)** | Ordering schemes by "what help are you looking for"; never used to decide eligibility |
 | Documents | **pypdf** + pattern readers | Local reading of text and PDF documents |
-| AI layer (optional) | **Google Gemini API, Groq API** (free tiers) | Reading photos and scans; plain-language explanations in Indian languages; automatic fallback Gemini → Groq → template |
+| AI layer (optional) | **Google Gemini API, Groq API** (free tiers, models auto-selected from each provider's model list) | Reading photos and scans; plain-language explanations; the audited Case Agent; offline rule-extraction evaluation. Fallback Gemini → Groq → template |
 | Integrity | **SHA-256 hash chain** | Tamper-evident audit trail |
 | Learning | **Beta-distribution trust**, counterfactual attribution | Learning which document types to trust |
 | Frontend | **HTML, CSS, vanilla JavaScript** (no build step) | Dashboard UI, English/Hindi, accessibility |
@@ -312,6 +345,9 @@ trustchain-ai/
 │   ├── learning.py        # outcomes, error attribution, trust updates
 │   ├── simulate.py        # learning test on real schemes with synthetic applicants
 │   ├── llm.py             # optional Gemini / Groq layer with fallbacks
+│   ├── agent.py           # audited Case Agent: ReAct loop, read-only tools, claim checker
+│   ├── llm_rules.py       # LLM rule extraction + quote guard + evaluation
+│   ├── eval/              # extraction output, hand-labelled sheet, results.json
 │   ├── data/
 │   │   └── myscheme.csv   # 4,644 schemes (myScheme portal)
 │   ├── samples/           # three fictional demo citizens and their documents
@@ -350,6 +386,8 @@ Interactive docs: **https://trustchain-ai-12pg.onrender.com/docs**
 | POST | `/api/screen` | Decide every scheme open to the citizen |
 | POST | `/api/decision` | Full decision record for one scheme |
 | POST | `/api/explain` | Plain-language explanation in a chosen language |
+| POST | `/api/agent` | Case Agent: question → cited answer, claim check, step trace; recorded in the audit trail |
+| GET | `/api/models` | Which Gemini / Groq models were auto-selected |
 | POST | `/api/issue` | Recompute the decision on the server and write it to the audit trail |
 | POST | `/api/applications` | Status of a citizen's applications |
 | GET | `/api/ledger` · `/api/ledger-export` · `/api/ledger/{seq}` | Read the audit trail |
@@ -385,6 +423,7 @@ Open **http://localhost:8000**. The backend serves the website too.
 
 **Optional AI layer:** copy `.env.example` to `.env`, add `GEMINI_API_KEY` and/or `GROQ_API_KEY`, and restart. Without keys, everything works except reading photos; explanations then use a template.
 
+**Reproduce the rule-extraction evaluation:** `python backend/llm_rules.py score` (uses the saved results; `extract` calls the LLM again).
 ---
 
 <a id="deployment"></a>
@@ -406,14 +445,15 @@ Every `git push` to `main` redeploys both automatically.
 1. Open the website and choose **See a demo → Ravi Patel** (a farmer in Gujarat with conflicting income documents).
 2. **My profile:** the income shows *Documents disagree*: the form says ₹1.5 L, a 2021 certificate (marked *old*) says ₹1.8 L, and the bank statement says ₹3.1 L. Each value shows its exact line.
 3. **My schemes:** 1,119 schemes are checked in under a second. Filter *Needs review → Only where documents disagree*.
-4. Open a scheme. You see the **decision analysis page**: final decision, confidence, verification status, eligibility breakdown, key evidence, the evidence map and the decision timeline.
-5. Click **Apply and record the decision**. The decision is written to the audit chain.
-6. **Why you can trust this:**
+4. On **My schemes**, a bubble asks *"Questions about these results?"*. Ask **"Which scheme should I apply for first?"** and click a citation chip to see the exact tool result. Open **Audit trail**: the agent's run is recorded there too.
+5. Open a scheme. You see the **decision analysis page**: final decision, confidence, verification status, eligibility breakdown, key evidence, the evidence map and the decision timeline.
+6. Click **Apply and record the decision**. The decision is written to the audit chain.
+7. **Why you can trust this:**
    - receipts and confidence
    - the live chain check and **tamper test**
    - the **what-if**: the department verifies ₹3,10,450 across 50 similar cases, so trust shifts and the decision corrects itself
-7. **For officers:** check the **Audit trail**, **Close a case** with a real outcome, and run the **Learning test**.
-8. Switch to **हिंदी** at any time.
+8. **For officers:** check the **Audit trail**, **Close a case** with a real outcome, and run the **Learning test**.
+9. Switch to **हिंदी** at any time.
 
 ---
 
@@ -445,13 +485,13 @@ Every `git push` to `main` redeploys both automatically.
 
 | Current limitation | Planned improvement |
 |---|---|
-| The rule parser is pattern-based (~83% precise on a sample) | LLM-assisted rule extraction with human review, stored with the source sentence |
+| The rule parser is pattern-based (70.5% precise on 78 hand-labelled rules) | Use regex–LLM agreement (92.5% precise) as a confidence signal in live decisions |
 | Rules are combined as if independent | Model dependencies between related conditions |
 | Learning is demonstrated in simulation, because real approval records are not public | Pilot with real outcomes from a department or a Common Service Centre |
 | Free-tier storage resets on restart | A persistent database for the ledger and trust (e.g. PostgreSQL) |
 | Bank-statement credits are used as a proxy for income | Read itemised transactions |
 | Profiles are saved per browser | Optional login with DigiLocker-style document consent |
-
+| The agent uses shared free-tier API quota (30 questions/hour limit) | Paid or self-hosted model for production |
 ---
 
 <a id="author"></a>

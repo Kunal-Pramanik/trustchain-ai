@@ -227,7 +227,17 @@
       <aside class="dec-rail" id="dec-rail"></aside>
     </div>
   </section>
-
+  <section class="page" data-view="ask" hidden aria-labelledby="ask-h">
+    <div class="pagehead"><div><h1 id="ask-h" data-i18n="ask_h">Ask TrustChain</h1>
+      <p class="lede" data-i18n="ask_lede">An AI agent looks into your question step by step, using TrustChain's own tools. It cannot change any decision, every sentence it writes is checked against what the tools returned, and every step is saved in the audit trail.</p></div></div>
+    <div class="card">
+      <label class="wide" for="ask-q"><span data-i18n="ask_label">Your question</span></label>
+      <textarea id="ask-q" class="askbox" rows="2" maxlength="500" data-i18n-ph="ask_ph" placeholder="For example: which pension can I get, and what am I missing?"></textarea>
+      <div class="askchips" id="ask-chips"></div>
+      <div class="actions left"><button type="button" class="btn primary" id="ask-btn"><svg><use href="#i-sparkle"/></svg><span data-i18n="ask_btn">Ask</span></button></div>
+    </div>
+    <div id="ask-out" aria-live="polite"></div>
+  </section>
   <!-- ================================================= APPLICATIONS -->
   <section class="page" data-view="apps" hidden aria-labelledby="apps-h">
     <div class="pagehead"><div><h1 id="apps-h" data-i18n="myapps">My applications</h1><p class="lede" data-i18n="apps_lede">Every application is recorded in the audit trail. Its status changes when the department decides.</p></div></div>
@@ -309,6 +319,18 @@
     .catch(function () { clearTimeout(t); banner.textContent = "Server not reachable, please refresh in a minute."; });
 })();
 </script>
+<button type="button" id="ask-fab" class="ask-fab" hidden aria-controls="ask-drawer" aria-expanded="false"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav_ask">Ask TrustChain</span></button>
+<div id="ask-nudge" class="ask-nudge" hidden role="status"><button type="button" class="linkbtn" id="ask-nudge-open" data-i18n="ask_nudge">Questions about these results? Ask TrustChain.</button><button type="button" class="iconbtn" id="ask-nudge-x" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<aside id="ask-drawer" class="ask-drawer" hidden aria-labelledby="askd-h">
+  <div class="askd-head"><h2 id="askd-h" data-i18n="nav_ask">Ask TrustChain</h2><button type="button" class="iconbtn" id="askd-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="askd-body" id="askd-body"><p class="hint" data-i18n="askd_hint">An AI agent checks your question with TrustChain's own tools. Every sentence is verified against them and recorded in the audit trail.</p><div id="askd-out" aria-live="polite"></div></div>
+  <div class="askd-foot">
+    <div class="askchips" id="askd-chips"></div>
+    <label class="sr-only" for="askd-q" data-i18n="ask_label">Your question</label>
+    <textarea id="askd-q" class="askbox" rows="2" maxlength="500" data-i18n-ph="ask_ph" placeholder="For example: which pension can I get, and what am I missing?"></textarea>
+    <button type="button" class="btn primary" id="askd-btn"><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span data-i18n="ask_btn">Ask</span></button>
+  </div>
+</aside>
 
 <script src="i18n.js"></script>
 <script src="app.js"></script>

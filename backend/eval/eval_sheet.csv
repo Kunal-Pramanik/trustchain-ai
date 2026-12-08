@@ -1,0 +1,139 @@
+﻿key,scheme,rule,quote,from_regex,from_llm,correct (y/n)
+147-0,Award of Pre-matric Scholarship to the Students Whose Parents Are Engaged in Unclean Occupation,Social category is one of SC,The applicant should be from a Scheduled Caste.,yes,yes,y
+147-1,Award of Pre-matric Scholarship to the Students Whose Parents Are Engaged in Unclean Occupation,Occupation is one of student,The applicant should be a Student.,yes,yes,y
+147-2,Award of Pre-matric Scholarship to the Students Whose Parents Are Engaged in Unclean Occupation,State of residence is one of Puducherry,The applicant should be a Native/Resident of the Union Territory of Puducherry.,,yes,y
+188-0,Laxman Award / Rani Laxmi Bai Award Scheme,State of residence is one of Uttar Pradesh,The player must be a bonafide native of Uttar Pradesh.,,yes,y
+205-0,Maternity Assistance Scheme- Gujarat Labour Welfare Board,Gender is female,The benefit of this scheme is available to either female workers or the wives of workers for only one delivery.,yes,yes,y
+205-1,Maternity Assistance Scheme- Gujarat Labour Welfare Board,State of residence is one of Gujarat,The workers who are working in the organized sector in the state of Gujarat will be eligible,,yes,y
+280-0,Marriage Grant for the Marriage of the Daughter of War Disabled Ex-Servicemen above 50% Disability,Disability (%) at least 50,The applicant should be a war-disabled ex-serviceman with a disability assessed above 50%.,yes,yes,n
+280-1,Marriage Grant for the Marriage of the Daughter of War Disabled Ex-Servicemen above 50% Disability,Occupation is one of ex_serviceman,The applicant should be a war-disabled ex-serviceman with a disability assessed above 50%.,yes,,y
+280-2,Marriage Grant for the Marriage of the Daughter of War Disabled Ex-Servicemen above 50% Disability,Age at least 18,The daughter should be at least 18 years old.,yes,yes,y
+280-3,Marriage Grant for the Marriage of the Daughter of War Disabled Ex-Servicemen above 50% Disability,Gender is female,The daughter should be at least 18 years old.,yes,,y
+280-4,Marriage Grant for the Marriage of the Daughter of War Disabled Ex-Servicemen above 50% Disability,State of residence is one of Haryana,The applicant should be a bonafide resident of Haryana.,,yes,y
+580-0,Cash Prize to Players and their Coaches for Winning Medals in National and International Competitions,State of residence is one of Uttarakhand,Players and their coaches from Uttarakhand,,yes,y
+656-0,Stipends to Students of Economically Backward Class for Technical and Vocational Courses after SSC,Social category is one of EWS,The applicant should belong to Economically Weaker Section category.,yes,yes,y
+656-1,Stipends to Students of Economically Backward Class for Technical and Vocational Courses after SSC,Occupation is one of student,The applicant should be a student who has passed the Secondary School Certificate (SSC) examination.,yes,,y
+656-2,Stipends to Students of Economically Backward Class for Technical and Vocational Courses after SSC,"Annual family income (₹) at most ₹600,000","The applicant’s individual and family income should not exceed ₹6,00,000/- per annum.",yes,yes,y
+656-3,Stipends to Students of Economically Backward Class for Technical and Vocational Courses after SSC,State of residence is one of Gujarat,The applicant should be a resident of Gujarat.,,yes,y
+664-0,Meghalaya Sericulture & Weaving Scheme,Occupation is one of artisan,"The collective must have prior experience in spinning and weaving, with a bonafide certificate from the District Sericulture Officer/District Handloom Officer stating that at least 5 members are spinn",yes,,n
+664-1,Meghalaya Sericulture & Weaving Scheme,Age between 18 and 58,The individual must be between 18 and 58 years of age.,yes,yes,y
+664-2,Meghalaya Sericulture & Weaving Scheme,State of residence is one of Meghalaya,The individual must be a permanent resident of Meghalaya.,,yes,y
+724-0,Niramaya Scheme,State of residence is one of Odisha,Beneficiaries must be residents of Odisha.,,yes,y
+740-0,Nirman Shramik Pucca Ghar Yojana,Age at least 18,"The applicant should be completed 18 years of age, but not completed 60 years of age.",yes,,y
+740-1,Nirman Shramik Pucca Ghar Yojana,Occupation is one of construction_worker,The applicant must be registered with the Odisha Building &amp; Other Construction Workers& 39; Welfare Board under the Building and Other Construction Workers (RE&amp;CS) Act.,yes,,y
+740-2,Nirman Shramik Pucca Ghar Yojana,State of residence is one of Odisha,The applicant should be a permanent resident of Odisha.,,yes,y
+740-3,Nirman Shramik Pucca Ghar Yojana,Age between 18.0 and 60.0,"The applicant should be completed 18 years of age, but not completed 60 years of age.",,yes,n
+879-0,"""Vocational Training"" Component of the ""Development of Industries"" Scheme",Age between 18 and 35,The applicant should be between 18 and 35 years of age.,yes,yes,y
+879-1,"""Vocational Training"" Component of the ""Development of Industries"" Scheme",Occupation is one of unemployed,The applicant should be unemployed.,yes,yes,y
+879-2,"""Vocational Training"" Component of the ""Development of Industries"" Scheme",State of residence is one of Puducherry,The applicant should be a native of the Union Territory of Puducherry,,yes,y
+958-0,Bicycle Scheme- Haryana Labour Welfare Board,State of residence is one of Haryana,employed in an industrial or commercial establishment in Haryana,,yes,y
+958-1,Bicycle Scheme- Haryana Labour Welfare Board,"Annual family income (₹) at most ₹216,000","monthly salary of the worker should not exceed ₹18,000/-",,yes,n
+1020-0,Assistance for Funeral Expenses (O.B.O.C.W.W.B),Occupation is one of construction_worker,The applicant should be a Building/ Construction Worker.,yes,,y
+1023-0,Overseas Educational Loan Scheme,Occupation is one of student,The student should be a resident of Karnataka State.,yes,,y
+1023-1,Overseas Educational Loan Scheme,State of residence is one of Karnataka,The student should be a resident of Karnataka State.,,yes,y
+1036-0,Training of Farmers on Pulses Production Technologies,Occupation is one of farmer,The beneficiary should be a Farmer.,yes,yes,y
+1036-1,Training of Farmers on Pulses Production Technologies,State of residence is one of Tamil Nadu,The beneficiary should be a resident of Tamil Nadu.,,yes,y
+1086-0,Birsa Awas Nirman Yojana,Social category is one of ST,The applicant must belong to the Scheduled Tribe community in Jharkhand.,yes,yes,y
+1086-1,Birsa Awas Nirman Yojana,State of residence is one of Jharkhand,in Jharkhand.,,yes,n
+1118-0,Haryana State Merit Scholarship Scheme,Occupation is one of student,The applicant must be enrolled in a recognized course in a higher education institution in Haryana or Chandigarh.,yes,,y
+1118-1,Haryana State Merit Scholarship Scheme,State of residence is one of Haryana,The applicant must be a citizen of India and a domiciled resident of Haryana.,,yes,y
+1234-0,Samriddhi – Scheme for Scheduled Caste/Scheduled Tribe Students for Setting Start-Ups,"Social category is one of SC, ST",The applicant (Institute) must have a minimum of 50 Scheduled Caste/Scheduled Tribe students enrolled on average during the last 3 years.,yes,,n
+1234-1,Samriddhi – Scheme for Scheduled Caste/Scheduled Tribe Students for Setting Start-Ups,Occupation is one of student,The applicant (Institute) must have a minimum of 50 Scheduled Caste/Scheduled Tribe students enrolled on average during the last 3 years.,yes,,n
+1406-0,100% Penalty Mafi Yojana,State of residence is one of Gujarat,The applicant must be a resident of Gujarat.,,yes,y
+1750-0,Post-Doctoral Fellows,Age at most 35.0,The applicant’s age should be 35 years.,,yes,y
+1856-0,University Scholarship (Ph.D.) - Uttarakhand,"Occupation is one of farmer, student","The applicant must be enrolled in a Ph.D. program at Govind Ballabh Pant University of Agriculture and Technology, Pantnagar.",yes,,n
+1857-0,Deen Dayal Upadhyaya Grah Aawas (Home-Stay) Vikas Yojana,State of residence is one of Uttarakhand,The applicant must be a native of Uttarakhand.,,yes,y
+1997-0,Inter-Caste / Inter-Religious Marriage Award,Social category is one of SC,"In the case of an inter-caste marriage, one spouse must belong to a Scheduled Caste.",yes,,n
+2101-0,Women Helpline,Gender is female,Any woman in distress seeking emergency/non- emergency services or information or any other individual on her behalf can connect with the Women Helpline by calling the toll free 181.,yes,yes,y
+2202-0,Marriage Assistance To Daughters Of Prisoners,Below Poverty Line is True,The applicants must belong to Below Poverty Line (BPL) category.,yes,yes,y
+2202-1,Marriage Assistance To Daughters Of Prisoners,Gender is female,Either the father or the mother should be undergoing imprisonment for more than two years.,yes,,n
+2202-2,Marriage Assistance To Daughters Of Prisoners,State of residence is one of Kerala,The applicant should be a native and resident of Kerala State.,,yes,y
+2211-0,Shram Kalyan Shaikshanik Chatravriti Yojana,State of residence is one of Madhya Pradesh,The applicant must be a permanent resident of Madhya Pradesh.,,yes,y
+2216-0,Shelter Home For Women (SHW),Gender is female,"Body as specified by the Govt. having a Managing Body with powers, duties and responsibilities, the experience of working in the field of women and children welfare, and rendering their services witho",yes,,n
+2428-0,Registered BOC Workers in case of an Accidental Death (JKBOCWWB),Occupation is one of construction_worker,The applicant should be a Building/ Construction Worker.,yes,yes,y
+2428-1,Registered BOC Workers in case of an Accidental Death (JKBOCWWB),Age between 18.0 and 60.0,The applicant should be between 18 and 60 years.,,yes,y
+2456-0,Mukhyamatri Rojgaar Srijan Yojana,Age between 18 and 50,The applicant's age should be between 18 to 50 years.,yes,yes,y
+2456-1,Mukhyamatri Rojgaar Srijan Yojana,"Annual family income (₹) at most ₹500,000","The applicant's annual family income should not exceed ₹5,00,000/- for rural and urban areas.",yes,yes,y
+2456-2,Mukhyamatri Rojgaar Srijan Yojana,State of residence is one of Jharkhand,The applicant must be a permanent resident of Jharkhand.,,yes,y
+2456-3,Mukhyamatri Rojgaar Srijan Yojana,Disability (%) at least 40.0,If the applicant is disabled the percentage of disability should not be less than 40%.,,yes,y
+2545-0,Cash Award to Women Players of the State,Gender is female,The applicant should be a woman.,yes,yes,y
+2545-1,Cash Award to Women Players of the State,Occupation is one of student,The applicant should be a student.,yes,yes,y
+2545-2,Cash Award to Women Players of the State,State of residence is one of Gujarat,The applicant should be a resident of Gujarat.,,yes,y
+2625-0,National AIDS Control Programme - Uttarakhand,State of residence is one of Uttarakhand,residing in Uttarakhand,,yes,y
+2773-0,Savitribai Jyotirao Phule Fellowship For Single Girl Child,Gender is female,Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised Universities/Colleges/ Institutes is eligible to apply under the scheme.,yes,yes,y
+2773-1,Savitribai Jyotirao Phule Fellowship For Single Girl Child,Age at most 18,Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised Universities/Colleges/ Institutes is eligible to apply under the scheme.,yes,,n
+2773-2,Savitribai Jyotirao Phule Fellowship For Single Girl Child,Occupation is one of student,Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised Universities/Colleges/ Institutes is eligible to apply under the scheme.,yes,,y
+2773-3,Savitribai Jyotirao Phule Fellowship For Single Girl Child,Marital status is one of single,Any single girl child of her parents,,yes,y
+2773-4,Savitribai Jyotirao Phule Fellowship For Single Girl Child,Age at most 45.0,Girl students up to the age of 40 years for general category and 45 years for the reserved categories,,yes,n
+3013-0,Go Green Scheme- Gujarat Labour Welfare Board,State of residence is one of Gujarat,Labourers/Industrial Workers should be employed in a factory/institute in the state of Gujarat.,,yes,n
+3051-0,Funeral Assistance (HBOCWWB),Occupation is one of construction_worker,The deceased worker should have been registered with the Haryana Building &amp; Other Construction Workers Welfare Board.,yes,,y
+3052-0,Modular Functional Artificial Limbs,State of residence is one of Tamil Nadu,The applicant should be a resident of the area/district of Tamil Nadu.,,yes,y
+3052-1,Modular Functional Artificial Limbs,"Occupation is one of student, unemployed, entrepreneur",Student. Employed. Self-Employed.,,yes,n
+3065-0,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,Disability (%) at least 40,The applicant should be a locomotor-disabled student/employee.,yes,,n
+3065-1,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,Occupation is one of student,The applicant should be a locomotor-disabled student/employee.,yes,,y
+3065-2,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,"Annual family income (₹) at most ₹200,000","The applicant's annual family income should not exceed ₹2,00,000/-.",yes,yes,y
+3065-3,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,Age at least 18,The applicant's age should be 18 years or above.,yes,yes,y
+3065-4,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,State of residence is one of Bihar,The applicant should be a permanent resident of Bihar.,,yes,y
+3065-5,Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana,Disability (%) at least 60.0,The applicant's minimum disability should be 60 percent.,,yes,y
+3170-0,Mahila Swavlamban Scheme,Gender is female,The applicant must be a woman.,yes,yes,y
+3170-1,Mahila Swavlamban Scheme,Below Poverty Line is True,The applicant must belong to the BPL (Below Poverty Line) category,yes,yes,y
+3170-2,Mahila Swavlamban Scheme,"Annual family income (₹) at most ₹150,000","The applicant's annual income must be ₹1,20,000/- in rural areas and ₹1,50,000/-in urban areas.",yes,yes,n
+3170-3,Mahila Swavlamban Scheme,State of residence is one of Gujarat,The applicant must be a resident of Gujarat.,,yes,y
+3220-0,Children's Drawing Painting Competition ,State of residence is one of Goa,Participants must be residents of Goa.,,yes,y
+3235-0,Skill Development,Occupation is one of student,The applicant may also be pursuing an integrated postgraduate degree course and should be in the fourth or fifth year of the curriculum.,yes,,y
+3240-0,Solar Water Heating System (Domestic Sector),State of residence is one of Haryana,Any resident family of Haryana.,,yes,y
+3331-0,Allotment of Canteens,State of residence is one of Uttarakhand,The applicant must be a resident of Uttarakhand.,,yes,y
+3371-0,Nishulk Ganavesh Yojana,Below Poverty Line is True,"The applicant must be either a girl student, or a boy student belonging to the Scheduled Caste, Scheduled Tribe, or General Category BPL family.",yes,,y
+3371-1,Nishulk Ganavesh Yojana,Occupation is one of student,"The applicant must be either a girl student, or a boy student belonging to the Scheduled Caste, Scheduled Tribe, or General Category BPL family.",yes,yes,y
+3371-2,Nishulk Ganavesh Yojana,Occupation is one of student,The applicant must be studying in Classes 1 to 8.,yes,yes,y
+3371-3,Nishulk Ganavesh Yojana,State of residence is one of Uttarakhand,The applicant must be a resident of Uttarakhand.,,yes,y
+3404-0,Mukhyamantri Sampoorna Pushti Yojana: Purna Aahaara for Children (6 months - 5 years),State of residence is one of Odisha,The beneficiary must be a resident of Odisha.,,yes,y
+3417-0,Gopabandhu Sikhya Sahayata Yojana,Occupation is one of student,1) The student should belong to any of the following categories of families:,yes,yes,y
+3417-1,Gopabandhu Sikhya Sahayata Yojana,Gender is female,a) HIV/AIDS-affected family (either father or mother or both).,yes,,n
+3417-2,Gopabandhu Sikhya Sahayata Yojana,"Annual family income (₹) at most ₹120,000","4) The income of the household from all sources should be less than ₹ 10,000/- per month.",yes,yes,n
+3417-3,Gopabandhu Sikhya Sahayata Yojana,State of residence is one of Odisha,He/ She should be a Permanent Resident of Odisha.,,yes,y
+3497-0,ICAR Emeritus Scientist,Age at most 65.0,The maximum age limit for applying for ICAR Emeritus Professor will be 65 years.,,yes,y
+3500-0,Garima Greh Shelter Homes For Transgender Persons,Gender is transgender,The following are the eligibility criteria of Transgender Person as a resident of Garima Greh:,yes,yes,y
+3500-1,Garima Greh Shelter Homes For Transgender Persons,Age between 18 and 60,"Transgenders who are abandoned, aged between 18 and 60 years",yes,yes,y
+3500-2,Garima Greh Shelter Homes For Transgender Persons,Occupation is one of unemployed,Transgenders must be unemployed and not engaged in productive commercial activities,,yes,y
+3541-0,Dattopant Thengadi Mratak Shramik Aarthik Sahayata Yojana,Gender is female,"Financial assistance will be payable to the worker's spouse or dependent (son/unmarried daughter), mother/father in case the worker is unmarried.",yes,,n
+3541-1,Dattopant Thengadi Mratak Shramik Aarthik Sahayata Yojana,"Annual family income (₹) at most ₹180,000","The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.",,yes,n
+3547-0,Pension for Journalists’ Family,Marital status is one of married,The applicant must be the spouse of the deceased journalist.,,yes,n
+3663-0,Safai Karmakaar Putr/Putri Cycle sahayata yojana,Gender is female,The applicant's father/mother must be a registered sanitation worker in the state of Chhattisgarh.,yes,,n
+3663-1,Safai Karmakaar Putr/Putri Cycle sahayata yojana,Occupation is one of student,The applicant must be studying in a recognized school or college.,yes,yes,y
+3663-2,Safai Karmakaar Putr/Putri Cycle sahayata yojana,Occupation is one of unorganised_worker,The applicant's father/mother must be a registered sanitation worker,,yes,n
+3663-3,Safai Karmakaar Putr/Putri Cycle sahayata yojana,State of residence is one of Chhattisgarh,registered sanitation worker in the state of Chhattisgarh.,,yes,n
+3731-0,Sanjay Gandhi Niradhar Grant Scheme,"Annual family income (₹) at most ₹21,000","The name of the applicant should be in the list of Below Poverty Line (BPL) families OR the annual income of the family should be less than or equal to ₹ 21,000/-.",yes,yes,y
+3731-1,Sanjay Gandhi Niradhar Grant Scheme,Below Poverty Line is True,"The name of the applicant should be in the list of Below Poverty Line (BPL) families OR the annual income of the family should be less than or equal to ₹ 21,000/-.",yes,yes,y
+3731-2,Sanjay Gandhi Niradhar Grant Scheme,Age at most 65,a) Destitute Men and Women below 65 Years of Age.,yes,,n
+3731-3,Sanjay Gandhi Niradhar Grant Scheme,Disability (%) at least 40,c) All categories of Person with Disability (PwD).,yes,,n
+3731-4,Sanjay Gandhi Niradhar Grant Scheme,Gender is female,e) Destitute Widows (including widows of farmers who committed suicide).,yes,,y
+3731-5,Sanjay Gandhi Niradhar Grant Scheme,Marital status is widow,e) Destitute Widows (including widows of farmers who committed suicide).,yes,,y
+3731-6,Sanjay Gandhi Niradhar Grant Scheme,Age at least 35,j) Unmarried Women Above 35 Years of Age.,yes,,n
+3731-7,Sanjay Gandhi Niradhar Grant Scheme,State of residence is one of Maharashtra,domicile / permanent resident of the state of Maharashtra.,,yes,y
+3755-0,Financial Assistance as Shagun in Marriage of Man Workers or Son of Workers - Haryana Labour Welfare Board,State of residence is one of Haryana,The applicant should be employed in an industrial or commercial establishment in Haryana.,,yes,n
+3755-1,Financial Assistance as Shagun in Marriage of Man Workers or Son of Workers - Haryana Labour Welfare Board,"Annual family income (₹) at most ₹300,000","The monthly salary of the applicant should not exceed ₹25,000/-.",,yes,n
+3821-0,Jyotiba Phule Shramik Kanyadan Yojana,Gender is female,Application can be made 3 months before or after 1 year from the scheduled date of marriage of the girl.,yes,,n
+3821-1,Jyotiba Phule Shramik Kanyadan Yojana,Age at least 18,The age of the girl should not be less than 18 years on the date of her marriage.,yes,,y
+3821-2,Jyotiba Phule Shramik Kanyadan Yojana,"Occupation is one of construction_worker, unorganised_worker","Workers should be working in an establishment registered under the Factories Act, 1948.",,yes,n
+3821-3,Jyotiba Phule Shramik Kanyadan Yojana,"Annual family income (₹) at most ₹180,000","The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.",,yes,n
+3822-0,Spectacles Scheme- Haryana Labour Welfare Board,State of residence is one of Haryana,employed in industrial or commercial establishment in Haryana.,,yes,n
+3822-1,Spectacles Scheme- Haryana Labour Welfare Board,"Annual family income (₹) at most ₹300,000","The monthly salary of the worker should not exceed ₹25,000/-.",,yes,n
+3824-0,Education Assistance - Folk Artist,Gender is female,The registered folk artist's son or daughter.,yes,,n
+3824-1,Education Assistance - Folk Artist,Gender is female,The registered folk artist's son or daughter should be studying in a government or government-recognized institution.,yes,,n
+3824-2,Education Assistance - Folk Artist,Occupation is one of student,The registered folk artist's son or daughter should be studying in a government or government-recognized institution.,yes,,y
+3853-0,Grant in Case of Death Due to Disaster,State of residence is one of Uttarakhand,The applicant must be a resident of Uttarakhand.,,yes,y
+3952-0,Maternity Benefit (HPBOCWWB),Occupation is one of construction_worker,The applicant should be a Building/ Construction Worker..,yes,yes,y
+3952-1,Maternity Benefit (HPBOCWWB),Age between 18 and 60,The applicant should be aged between 18 and 60 years.,yes,yes,y
+3952-2,Maternity Benefit (HPBOCWWB),Gender is female,The beneficiary should be a woman.,yes,yes,y
+3952-3,Maternity Benefit (HPBOCWWB),State of residence is one of Himachal Pradesh,The applicant should be a resident of Himachal Pradesh,,yes,y
+3963-0,Scheme for assistance for Start Ups/ Innovation: Pre- Series A Funding,"Occupation is one of student, entrepreneur",Note: Startups availing benefits under the Student Startup and Innovation Policy (SSIP) are also eligible.,yes,,n
+4055-0,Export Promotion Council Membership Reimbursement Scheme for Scheduled Caste/Scheduled Tribe,"Social category is one of SC, ST",Applicant should belong to Scheduled Caste(SC)/Scheduled Tribe (ST) category.,yes,yes,y
+4147-0,Personal Interest Subsidy Scheme,Age between 18 and 45,The applicant should be between 18 and 45 years of age.,yes,yes,y
+4147-1,Personal Interest Subsidy Scheme,Gender is female,The applicant should be a woman interested in self-employment.,yes,,y
+4147-2,Personal Interest Subsidy Scheme,State of residence is one of Uttarakhand,The applicant should be a permanent resident of Uttarakhand.,,yes,y
+4415-0,"Grants Provisioned under Uttarakhand Tourism Policy, 2023",State of residence is one of Uttarakhand,possess land in Uttarakhand or acquire it through purchase or lease within the state,,yes,n
+4618-0,Chief Minister Sustainable Agriculture Irrigation Scheme - Magel Tyala Shettale (Individual Farm Pond) ,Occupation is one of farmer,"1) Farmer should hold at least (Minimum) 0.20 ha. land and Kokan region, while it is 0.40 ha. limit for rest of Maharashtra.",yes,yes,y
+4618-1,Chief Minister Sustainable Agriculture Irrigation Scheme - Magel Tyala Shettale (Individual Farm Pond) ,State of residence is one of Maharashtra,"Kokan region, while it is 0.40 ha. limit for rest of Maharashtra.",,yes,n
+4643-0,National Centre for Communication Security (NCCS) Research Associates Scheme,Age at most 28,"The age limit is up to 28 years for Graduates (BE/BTech), 30 years for Postgraduates (MTech/MS), and 35 years for PhD candidates.",yes,,n
+4643-1,National Centre for Communication Security (NCCS) Research Associates Scheme,Age at most 35.0,"The age limit is up to 28 years for Graduates (BE/BTech), 30 years for Postgraduates (MTech/MS), and 35 years for PhD candidates.",,yes,n

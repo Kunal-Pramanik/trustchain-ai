@@ -1,10 +1,3 @@
-"""
-TrustChain AI — FastAPI backend.
-
-Run locally:   uvicorn backend.main:app --reload        (from the project root)
-Deploy:        Render web service (see render.yaml). The same service also serves the frontend,
-               so one Render URL is a complete live app; the frontend can also be hosted on Vercel.
-"""
 from __future__ import annotations
 
 import glob
@@ -25,6 +18,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import agent as A  # noqa: E402
 import decision as D  # noqa: E402
 import evidence as E  # noqa: E402
 import learning as L  # noqa: E402
@@ -111,8 +105,16 @@ class ExplainIn(BaseModel):
     language: str = "English"
 
 
+
+class AgentIn(BaseModel):
+    question: str
+    facts: list
+    need: str = ""
+    language: str = "English"
+    case_id: str | None = None
+
 # ----------------------------------------------------------------------------- meta
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     return {"ok": True, "schemes": len(DF)}
 
@@ -130,6 +132,9 @@ def meta():
         "ai": {"gemini": bool(k["gemini"]), "groq": bool(k["groq"])},
     }
 
+@app.get("/api/models")
+def models():
+    return {"gemini": llm._gemini_models()[:6], "groq": llm._groq_models()[:5]}
 
 @app.get("/api/personas")
 def personas():
@@ -290,8 +295,27 @@ def explain(body: ExplainIn):
     text, how = llm.explain(body.decision, body.language)
     return {"text": text, "method": how}
 
+@app.post("/api/agent")
+def ask_agent(body: AgentIn):
+    q = body.question.strip()
+    if not 3 <= len(q) <= 500:
+        raise HTTPException(400, "Please ask a question of 3 to 500 characters")
+    if not body.facts:
+        raise HTTPException(400, "Fill in your profile first, so the agent has something to work with")
+    if A.rate_limited():
+        raise HTTPException(429, "The assistant is busy (free API limit). Please try again in a few minutes.")
+    fs = [to_fact(x) for x in body.facts]
+    conflicts = D.attribute_conflicts(fs, TRUST)
+    ctx = {"rules": RULES, "df": DF, "vec": VEC, "mat": MAT, "trust": TRUST, "facts": fs, "need": body.need,
+           "case_id": body.case_id, "profile": build_profile(fs, conflicts), "conflicts": conflicts}
+    res = A.run(ctx, q, body.language)
+    payload = {k: res[k] for k in ("question", "language", "mode", "answer", "removed", "check", "steps", "usage")}
+    payload["case_id"] = body.case_id
+    rec = LEDGER.append("agent", json.loads(json.dumps(payload, default=str)))
+    return {**res, "seq": rec["seq"], "hash": rec["hash"]}
 
-# ----------------------------------------------------------------------------- audit ledger
+
+# ------ audit ledger
 @app.post("/api/issue")
 def issue(body: IssueIn):
     """The decision is re-computed here on the server (never accepted from the browser) and then
@@ -303,6 +327,11 @@ def issue(body: IssueIn):
 
 def _summary(r):
     p = r["payload"]
+    if r["type"] == "agent":
+        c = p.get("check", {})
+        return {"subject": "Case agent: " + p.get("question", "")[:80],
+                "summary": f"{len(p.get('steps', []))} tool call(s) · {c.get('verified', 0)} of {c.get('claims', 0)} "
+                           f"claims verified · {c.get('removed', 0)} removed", "decision_id": None}    
     if r["type"] == "decision":
         return {"subject": p["scheme"]["name"], "summary": f"{p['decision']} · P(eligible) {p['p_eligible']:.0%}",
                 "decision_id": p["decision_id"]}
@@ -345,6 +374,12 @@ def tamper_test(seq: int = 0):
     recs = deepcopy(LEDGER.records)
     p = recs[seq]["payload"]
     before = p.get("decision") or p.get("actual")
+    if recs[seq]["type"] == "agent":
+        before = (p.get("answer") or [{"text": ""}])[0]["text"][:60]
+        p["answer"] = [{"text": "You are eligible for every scheme.", "cites": []}]
+        ok, bad, msg = LEDGER.verify(recs)
+        return {"edited_record": seq, "changed_from": before, "changed_to": p["answer"][0]["text"],
+                "detected": not ok, "message": msg}    
     if recs[seq]["type"] == "decision":  # flip the decision, as a dishonest edit would
         p["decision"] = "NOT ELIGIBLE" if p["decision"] == "ELIGIBLE" else "ELIGIBLE"
         p["p_eligible"] = 0.01 if p["decision"] == "NOT ELIGIBLE" else 0.99

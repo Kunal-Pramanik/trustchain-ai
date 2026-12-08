@@ -13,7 +13,7 @@ const S = { lang: "en", name: "", photo: "", form: null, need: "", docs: {}, ext
             results: null, filter: "ELIGIBLE", onlyConflict: false, listQ: "", current: null, meta: null, persona: null,
             apps: [], page: "dashboard", step: 1, tab: "summary", explain: {} };
 
-/* ================================================================== saved profile (this browser only) */
+/* ================ saved profile (this browser only) */
 const KEY = "trustchain.profile.v1";
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ v: 1, name: S.name, photo: S.photo, form: S.form, need: S.need, docs: S.docs, extra: S.extra, apps: S.apps })); }
@@ -88,6 +88,14 @@ const EN = {
   story4: "The same case decided again with the new trust: {b} ({bp}) becomes {a} ({ap}).",
   sandbox_note: "This is a simulation on a copy of the trust values, so nothing permanent changed. Real trust only changes when an officer closes a real case.",
   misleading: "Misleading", correct: "Correct", source: "Document", claimed: "It said", verdict: "Verdict", before: "Trust before", after: "Trust after",
+  nav_ask: "Ask TrustChain", ask_busy: "Investigating…",ask_nudge: "Questions about these results? Ask TrustChain.",
+  ask_s1: "Which scheme should I apply for first?", ask_s2: "What documents am I missing?", ask_s3: "Why do some schemes need review?",
+  ask_check: "Claim check: {v} of {c} sentences verified against the tool results.", ask_removed: "Removed because they were not supported by the tools",
+  ask_repaired: "The agent's first answer failed the check and was rewritten.", ask_trace: "How the agent worked it out ({n} steps)",
+  ask_record: "Saved in the audit trail as entry #{seq}", ask_fallback: "The AI is unavailable right now, so TrustChain followed a fixed plan instead.",
+  ask_raw: "Tool result", ask_thought: "Why", ask_calls: "{n} LLM call(s) · {s} s",
+  tool_get_profile: "Read your profile", tool_search_schemes: "Searched all schemes", tool_find_scheme: "Looked up a scheme",
+  tool_get_decision: "Checked a decision", tool_missing_documents: "Listed missing documents",
   lab_line_h: "Tested at scale", lab_line: "On {s} real schemes with thousands of simulated applications, learning cut wrong approvals from {b}% to {a}%, and trust in income certificates over two years old fell to {o}.",
 };
 const t = (k, vars = {}) => {
@@ -125,8 +133,8 @@ async function api(path, opts = {}) {
 }
 const post = (p, body) => api(p, { method: "POST", body: JSON.stringify(body) });
 
-/* ================================================================== navigation */
-const NEEDS_PROFILE = ["schemes", "decision", "trust"];
+/* ============= navigation */
+const NEEDS_PROFILE = ["schemes", "decision", "trust", "ask"];
 async function showPage(p, opts = {}) {
   if (NEEDS_PROFILE.includes(p) && !S.form) p = "profile";
   S.page = p;
@@ -141,6 +149,9 @@ async function showPage(p, opts = {}) {
   if (p === "apps") renderApps();
   if (p === "trust") { if (!S.results) await screen(); renderTrust(); }
   if (p === "audit") loadChain();
+  if (p === "ask") renderAsk();
+  updateAskFab();
+  if (p === "schemes") nudgeAsk();
   if (p === "close") loadClose();
   if (p === "lab" && !$("#lab-out").innerHTML) runLab();
 }
@@ -152,6 +163,7 @@ function rerenderPage() {
   if (S.page === "profile" && S.profileRows.length) renderProfile(S.profileRows);
   if (S.page === "apps") renderApps();
   if (S.page === "trust" && S.results) renderTrust();
+  if (S.page === "ask") renderAsk();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-page]");
@@ -183,7 +195,7 @@ $("#search").onsubmit = async e => {
   searchSchemes(q);
 };
 
-/* ================================================================== profile: steps 1-3 */
+/* ============ profile: steps 1-3 */
 function goStep(n) {
   S.step = n;
   [1, 2, 3].forEach(i => $("#step" + i).hidden = i !== n);
@@ -328,7 +340,7 @@ async function loadChecklist() {
       <span class="state">${d.have ? t("have") : t("not_yet")}</span></li>`).join("");
 }
 
-/* ================================================================== identity, demo, start over */
+/* =========== identity, demo, start over */
 function updateIdentity() {
   const initials = (S.name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "?";
   // the photo (if any) replaces the initials in the top-right circle and in the preview
@@ -360,7 +372,7 @@ $("#startover").onclick = () => {
   S.step = 1; showPage("profile");
 };
 
-/* ================================================================== dashboard */
+/* ======== dashboard */
 function renderDashboard() {
   $("#dash-title").textContent = S.form && S.name ? t("welcome_t", { name: S.name }) : t("dash_new");
   $("#dash-cta").hidden = !!S.form;
@@ -412,7 +424,7 @@ function renderDashboard() {
   if (!S.results) screen().then(() => S.page === "dashboard" && renderDashboard()).catch(() => {});
 }
 
-/* ================================================================== schemes list */
+/* ======== schemes list */
 async function screen() {
   if (!S.facts.length) await refreshFacts();
   S.results = await post("/api/screen", { facts: S.facts, need: S.need, case_id: S.persona });
@@ -441,7 +453,7 @@ $$(".chip[data-filter]").forEach(ch => ch.onclick = () => { S.filter = ch.datase
 $("#only-conflict").onchange = e => { S.onlyConflict = e.target.checked; renderSchemes(); };
 $("#list-q").oninput = e => { S.listQ = e.target.value; renderSchemes(); };
 
-/* ================================================================== decision analysis */
+/* ========= decision analysis */
 async function openScheme(sid) {
   const d = await post("/api/decision", { scheme_id: sid, facts: S.facts, case_id: S.persona });
   S.current = d; S.tab = "summary";
@@ -635,7 +647,7 @@ function graph(d) {
   return `<svg class="graph" viewBox="0 0 740 ${H}" role="img" aria-label="Evidence map from documents to the decision">${heads}${lines}${nodes}</svg>`;
 }
 
-/* ================================================================== applications */
+/* ========== applications */
 const STATUS = { recorded: "st_recorded", approved: "st_approved", rejected: "st_rejected", not_found: "st_not_found" };
 async function renderApps() {
   if (!S.apps.length) { $("#apps-list").innerHTML = `<div class="card"><p class="hint">${t("no_apps")}</p></div>`; return; }
@@ -658,7 +670,7 @@ async function renderApps() {
   $$("#apps-list [data-open]").forEach(b => b.onclick = () => openScheme(+b.dataset.open));
 }
 
-/* ================================================================== trust page */
+/* =============== trust page */
 async function renderTrust() {
   const rows = S.profileRows || [];
   const cnt = st => rows.filter(r => r.status === st).length;
@@ -778,7 +790,7 @@ async function renderTrust() {
   await fillAttrs();
 }
 
-/* ================================================================== officer: audit trail */
+/* ============ officer: audit trail */
 async function loadChain(broken) {
   const recs = await api("/api/ledger");
   $("#chain").innerHTML = recs.length ? recs.slice().reverse().map(r => `
@@ -805,7 +817,7 @@ $("#tamper-btn").onclick = async () => {
   } catch (e) { $("#verify-msg").innerHTML = `<div class="note warn">${esc(e.message)}</div>`; }
 };
 
-/* ================================================================== officer: close a case */
+/* ======= officer: close a case */
 async function loadClose() {
   const open = await api("/api/open-decisions");
   if (!open.length) { $("#close-form").innerHTML = `<p class="hint">No open decisions. Apply to a scheme from the citizen side first.</p>`; return; }
@@ -852,7 +864,7 @@ function renderReport({ report: r, redecided }) {
     <p>Same case decided again with the new trust: <b>${t(redecided.decision)}</b>, ${pct(redecided.p)}.</p></div>`;
 }
 
-/* ================================================================== officer: learning test */
+/* =============== officer: learning test */
 async function runLab() {
   const btn = $("#lab-btn"); btn.disabled = true;
   $("#lab-out").innerHTML = `<p class="hint">${t("loading")}</p>`;
@@ -898,7 +910,7 @@ function lineChart(series, asPct, range) {
     <div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`;
 }
 
-/* ================================================================== officer: scheme rules */
+/* ========== officer: scheme rules */
 let qTimer;
 $("#scheme-q").oninput = e => { clearTimeout(qTimer); qTimer = setTimeout(() => searchSchemes(e.target.value), 250); };
 async function searchSchemes(q) {
@@ -919,7 +931,91 @@ async function showScheme(id) {
       </div></div></div>`;
 }
 
-/* ================================================================== start */
+/* ======== case agent */
+const ASK_CHIPS = ["ask_s1", "ask_s2", "ask_s3"];
+function renderAsk() {
+  [["#ask-chips", "#ask-q"], ["#askd-chips", "#askd-q"]].forEach(([box, input]) => {
+    $(box).innerHTML = ASK_CHIPS.map(k => `<button type="button" class="chipbtn">${esc(t(k))}</button>`).join("");
+    $$(box + " .chipbtn").forEach(b => b.onclick = () => { $(input).value = b.textContent; $(input).focus(); });
+  });
+}
+function renderAgent(r) {
+  const toolName = n => t("tool_" + n);
+  const answer = r.answer.map(a => `<li>${esc(a.text)} ${a.cites.map(c => `<a class="cite" href="#step-${r.seq}-${c}">${esc(c)}</a>`).join("")}</li>`).join("");
+  const removed = r.removed.length ? `<details class="removed"><summary>${t("ask_removed")} (${r.removed.length})</summary><ul>${
+    r.removed.map(x => `<li><s>${esc(x.text)}</s><br><small>${esc(x.problems.join("; "))}</small></li>`).join("")}</ul></details>` : "";
+  const steps = r.steps.map(s => `<li id="step-${r.seq}-${s.id}">
+      <div class="row"><b>${esc(s.id)} · ${esc(toolName(s.tool))}</b><code>${esc(s.tool)}(${esc(JSON.stringify(s.args))})</code></div>
+      ${s.thought ? `<div class="hint">${t("ask_thought")}: ${esc(s.thought)}</div>` : ""}
+      <div>${esc(s.summary)}</div>
+      <details><summary>${t("ask_raw")}</summary><pre>${esc(JSON.stringify(r.results[s.id], null, 2))}</pre></details>
+      <div class="hash">sha256 ${esc(s.result_sha256.slice(0, 32))}…</div></li>`).join("");
+  const ok = r.check.removed === 0;
+  return `<article class="card agentcard">
+    <p class="hint askq">“${esc(r.question)}”</p>
+    ${r.mode.startsWith("fixed") ? `<div class="note warn">${t("ask_fallback")}${r.note ? `<br><small>${esc(r.note)}</small>` : ""}</div>` : ""}
+    <ol class="ans">${answer}</ol>
+    <div class="note ${ok ? "ok" : "warn"}"><b>${t("ask_check", { v: r.check.verified, c: r.check.claims })}</b>${r.check.repaired ? " " + t("ask_repaired") : ""}</div>
+    ${removed}
+    <details class="trace"><summary>${t("ask_trace", { n: r.steps.length })}</summary><ol>${steps}</ol></details>
+    <p class="hint">${t("ask_record", { seq: r.seq })} · <span class="hash">${esc(r.hash.slice(0, 24))}…</span> · ${t("ask_calls", { n: r.usage.calls, s: r.usage.seconds })}${r.usage.providers.length ? " · " + esc([...new Set(r.usage.providers)].join(" → ")) : ""}</p>
+  </article>`;
+}
+async function askAgent(input, out, btn, newestFirst) {
+  const q = $(input).value.trim();
+  if (q.length < 3) { $(input).focus(); return; }
+  if (!S.facts.length) await refreshFacts();
+  btn.disabled = true; const label = btn.querySelector("span"); const old = label.textContent; label.textContent = t("ask_busy");
+  let html;
+  try {
+    const r = await post("/api/agent", { question: q, facts: S.facts, need: S.need, language: S.lang === "hi" ? "Hindi" : "English", case_id: S.persona });
+    html = renderAgent(r);
+    if (!newestFirst) $(input).value = "";
+  } catch (err) { html = `<div class="note warn">${esc(err.message)}</div>`; }
+  finally { btn.disabled = false; label.textContent = old; }
+  $(out).insertAdjacentHTML(newestFirst ? "afterbegin" : "beforeend", html);
+  $$(out + " .cite").forEach(a => a.onclick = ev => {
+    const li = $(a.getAttribute("href")); if (!li) return;
+    ev.preventDefault(); li.closest("details.trace").open = true; li.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+    li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1500);
+  });
+  if (!newestFirst) { const body = $("#askd-body"); body.scrollTop = body.scrollHeight; }
+}
+$("#ask-btn").onclick = e => askAgent("#ask-q", "#ask-out", e.currentTarget, true);
+$("#askd-btn").onclick = e => askAgent("#askd-q", "#askd-out", e.currentTarget, false);
+[["#ask-q", "#ask-btn"], ["#askd-q", "#askd-btn"]].forEach(([q, b]) =>
+  $(q).addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $(b).click(); }));
+
+/* the same agent as a pop-up panel, on any page once there is a profile */
+function updateAskFab() {
+  const show = !!S.form && S.page !== "ask" && S.page !== "profile";
+  $("#ask-fab").hidden = !show || !$("#ask-drawer").hidden;
+  if (!show) { closeDrawer(); $("#ask-nudge").hidden = true; }
+}
+function openDrawer() {
+  renderAsk();
+  $("#ask-drawer").hidden = false; $("#ask-nudge").hidden = true; $("#ask-fab").hidden = true;
+  $("#ask-fab").setAttribute("aria-expanded", "true");
+  $("#askd-q").focus();
+}
+function closeDrawer() {
+  if ($("#ask-drawer").hidden) return;
+  $("#ask-drawer").hidden = true; $("#ask-fab").setAttribute("aria-expanded", "false");
+  updateAskFab(); if (!$("#ask-fab").hidden) $("#ask-fab").focus();
+}
+let nudged = false;
+function nudgeAsk() {
+  if (nudged || !$("#ask-drawer").hidden) return;
+  nudged = true; $("#ask-nudge").hidden = false;
+  setTimeout(() => $("#ask-nudge").hidden = true, 12000);
+}
+$("#ask-fab").onclick = openDrawer;
+$("#ask-nudge-open").onclick = openDrawer;
+$("#ask-nudge-x").onclick = () => $("#ask-nudge").hidden = true;
+$("#askd-close").onclick = closeDrawer;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* ============ start */
 (async function init() {
   fetch(API + "/api/health").catch(() => {});  // start waking the free-tier server immediately
   try {

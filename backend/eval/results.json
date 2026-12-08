@@ -1,0 +1,42 @@
+{
+  "schemes": 80,
+  "llm_rules_proposed": 104,
+  "llm_rules_rejected_by_guard": 5,
+  "rejected_share": 0.048,
+  "rejection_reasons": {
+    "quote is not in the official text": 2,
+    "value outside the allowed list": 1,
+    "number is not in the quote": 2
+  },
+  "regex_rules": 78,
+  "llm_rules_verified": 99,
+  "regex_rules_confirmed_by_llm": 40,
+  "schemes_with_a_checkable_rule": {
+    "regex": 40,
+    "regex_plus_llm": 61
+  },
+  "labelled": {
+    "rows": 138,
+    "schemes": 61,
+    "regex": {
+      "rules": 78,
+      "precision": 0.705,
+      "pooled_recall": 0.573
+    },
+    "llm": {
+      "rules": 100,
+      "precision": 0.78,
+      "pooled_recall": 0.812
+    },
+    "regex_plus_llm": {
+      "rules": 138,
+      "precision": 0.696,
+      "pooled_recall": 1.0
+    },
+    "both_agree": {
+      "rules": 40,
+      "precision": 0.925,
+      "pooled_recall": 0.385
+    }
+  }
+}
