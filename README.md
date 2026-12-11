@@ -30,7 +30,7 @@
 | | Link |
 |---|---|
 | **Website** | **https://trustchain-ai-frontend.vercel.app** |
-| Demo video | _add your video link here_ |
+| Demo video | https://youtu.be/9hj47Ewdlpw |
 
 > **Note:** the backend runs on Render's free tier, which sleeps when idle. The first visit can take up to a minute; the site shows a *"Starting the server"* message while it wakes up.
 
